@@ -12,3 +12,7 @@ This is a training application for Oro Platform. It is a simple application that
 6. [Crud for the Entity](Crud-for-the-Entity)
 7. [Modify the order History datagrid and detail](Modify-order-history)
 8. [Create a new payment method](Create-payment-method)
+
+# Extras
+
+1. [Enum Implementation](Extras/Enum-Implementation)
