@@ -4,7 +4,7 @@ This is a training application for Oro Platform. It is a simple application that
 
 # Tasks
 
-1. [Installation](Installation.md)
-2. [Creation of a New bundle](New-Bundle-Creation.md)
-3. [Modify the PDP of products](Modify-PDP.md)
-4. [Create a new entity](Create-New-Entity.md)
+1. [Installation](Installation)
+2. [Creation of a New bundle](New-Bundle-Creation)
+3. [Modify the PDP of products](Modify-PDP)
+4. [Create a new entity](Create-New-Entity)
