@@ -15,4 +15,4 @@ This is a training application for Oro Platform. It is a simple application that
 
 # Extras
 
-1. [Enum Implementation](Extras/Enum-Implementation)
+1. [Enum Implementation](Enum-Implementation)
