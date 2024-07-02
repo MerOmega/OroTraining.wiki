@@ -1,8 +1,6 @@
-# Enum Implementation
-
 ## Description
 
-This branch was made as extra with the purpose of implement the Enum class in the project.
+[This branch](https://github.com/MerOmega/OroTraining/tree/extra/enum-implementation/src/Fantasy/Bundle/DemoBundle) was made as extra with the purpose of implement the Enum class in the project.
 By the time im writing this README, for simple attributes I dont see a point on why not to use a enum instead of make an extended field.
 
 With this approach, we can make the code more readable and easy to understand instead of create a dynamic like field which is less readable.
