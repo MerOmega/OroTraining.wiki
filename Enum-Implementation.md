@@ -126,7 +126,9 @@ class EnumDataTransformer extends AbstractProperty
 ### 6. Register the formatter
 
 The formatter needs to be registered in the services.yml file, with the tag oro_datagrid.extension.formatter.property and the type of the field.
-The type of the field is the same as the one in the grid to be properly formatted.
+
+> [!IMPORTANT]
+> The type of the field is the same as the one in the grid to be properly formatted.
 
 ```yaml
     Fantasy\Bundle\DemoBundle\Formatter\EnumDataTransformer:
