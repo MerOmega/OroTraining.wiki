@@ -22,3 +22,6 @@ And to save the permission in the database, the following command should be exec
 ```bash
 bin/console security:permission:configuration:load --permissions=<permission1> --permissions=<permission2>
 ```
+
+
+[Official Doc](https://doc.oroinc.com/backend/security/permissions/)
