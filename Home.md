@@ -17,3 +17,4 @@ This is a training application for Oro Platform. It is a simple application that
 
 1. [Enum Implementation](Enum-Implementation)
 2. [Create Roles, permissions and ACL](Acl-and-Roles)
+3. [Command creation]

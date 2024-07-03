@@ -1,3 +1,5 @@
+## Permissions
+
 For creating a custom permission a file permissions.yml needs to be created in the Resources/config/oro directory. The file should contain the following code:
 
 ```yaml
@@ -25,3 +27,54 @@ bin/console security:permission:configuration:load --permissions=<permission1> -
 
 
 [Official Doc](https://doc.oroinc.com/backend/security/permissions/)
+
+## Roles
+
+Different from a Symfony app which the roles would be in security.yml file, in oro they are handled in the db, so it needs to be created as a normal object.
+
+```php
+public function load(ObjectManager $manager): void
+    {
+        $demo_role = new Role(Role::PREFIX_ROLE . 'DEMO_TEST');
+        $demo_role->setLabel('Just a test role');
+        $this->addReference('demo_role', $demo_role);
+        $manager->persist($demo_role);
+        $manager->flush();
+        // Rest of the code
+    }   
+```
+
+## Permissions
+
+the permission are created using the aclManager, which generally takes the sid, oid and maskBuilder. The maskBuilder is used to create the mask for the permission using
+a builder pattern so more than one permission can be added to the mask.
+
+> [!NOTE]
+> Remember to flush the aclManager after setting the permission.
+
+```php
+public function load(ObjectManager $manager): void
+    {
+    /** @var AclManager $aclManager */
+        $aclManager = $this->getAclManager();
+        $sId        = $aclManager->getSid(Role::PREFIX_ROLE . 'DEMO_TEST');
+        $oId        = $aclManager->getOid('entity:Fantasy\Bundle\DemoBundle\Entity\DemoEntity');
+        $builder    = $aclManager->getMaskBuilder($oId);
+        $mask       = $builder->add('TEST_PERMISSION')->get();
+
+        $aclManager->setPermission($sId, $oId, $mask);
+
+        $aclManager->flush();
+}
+```
+
+## Linking Roles and Users
+
+To link a role to a user, the role needs to be retrieved from the database and added to the user. The user also needs to be added to the role.
+
+```php
+        $role = $this->manager->getRepository(Role::class)->findOneBy(['role' => $role]);
+        $user = $this->manager->getRepository(User::class)->findOneBy(['username' => $username]);
+        $role->addUser($user);
+        $user->addUserRole($role);
+```
