@@ -52,6 +52,12 @@ a builder pattern so more than one permission can be added to the mask.
 > [!NOTE]
 > Remember to flush the aclManager after setting the permission.
 
+> [!WARNING]
+> To link the role with the entity, that entity needs to be acl protected by annotations or acls.yml
+> [ACL Notation](https://doc.oroinc.com/5.1/backend/configuration/annotation/acl/#id1)
+> [ACL File](https://doc.oroinc.com/5.1/backend/configuration/yaml/acls/#id1)
+> [Protecting entity with ACL](https://doc.oroinc.com/5.1/backend/entities/acls/#coobook-entities-acl-create)
+
 ```php
 public function load(ObjectManager $manager): void
     {
@@ -67,6 +73,8 @@ public function load(ObjectManager $manager): void
         $aclManager->flush();
 }
 ```
+
+[ACL Manager](https://doc.oroinc.com/5.1/backend/security/acl-manager/)
 
 ## Linking Roles and Users
 
