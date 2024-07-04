@@ -52,7 +52,7 @@ Its also more easy to implement in the migrations or installer
      */
     public function getType(): ?string
     {
-        return $this->type->getLabel();
+        return $this->type?->getLabel();
     }
 ```
 
