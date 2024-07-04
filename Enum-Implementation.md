@@ -41,6 +41,21 @@ while the dynamic like field is a little bit more complex to understand.
 
 Its also more easy to implement in the migrations or installer
 
+> [!WARNING]
+> Oro doesn't seem to support the enums at the moment, when using the back-office or similar, it will try to convert
+> the enum to a string, so it will drop an error. To fix this the getter needs to return a string
+> This seems to be caused by [EntityNameProvider](https://github.com/oroinc/platform/blob/5.1/src/Oro/Bundle/EntityBundle/Provider/EntityNameProvider.php#L196)
+```php
+    /**
+     *
+     * @return string|null
+     */
+    public function getType(): ?string
+    {
+        return $this->type->getLabel();
+    }
+```
+
 ```php
     $table->addColumn('type', 'EType', ['length' => 50, 'notnull' => false]);
 ```
